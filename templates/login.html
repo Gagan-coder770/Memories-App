@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<style>
+    .login-card {
+        max-width: 450px;
+        margin: 2rem auto;
+        padding: 2rem;
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease-in-out;
+    }
+    .login-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .login-card h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        font-weight: bold;
+        color: #6c63ff;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ddd;
+        transition: border 0.3s, box-shadow 0.3s;
+    }
+    .form-control:focus {
+        border-color: #6c63ff;
+        box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.2);
+    }
+
+    .btn-success {
+        background: #28a745;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 0.75rem;
+        width: 100%;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .btn-success:hover {
+        background: #218838;
+        transform: scale(1.02);
+    }
+</style>
+
+<div class="login-card">
+    <h2>🔑 Login</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success">Login</button>
+    </form>
+</div>
+{% endblock %}

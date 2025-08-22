@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Explore{% endblock %}
+{% block content %}
+
+<style>
+    h2 {
+        font-weight: bold;
+        color: #6c63ff;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    h4 {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+        color: #444;
+    }
+
+    /* Search form */
+    form {
+        max-width: 600px;
+        margin: auto;
+        text-align: center;
+    }
+    .form-control {
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        border: 1px solid #ddd;
+        transition: border 0.3s;
+    }
+    .form-control:focus {
+        border-color: #6c63ff;
+        box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.2);
+    }
+    .btn-primary {
+        background: #6c63ff;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover {
+        background: #5548e5;
+        transform: translateY(-2px);
+    }
+
+    /* Search results list */
+    .list-group-item {
+        border: none;
+        border-radius: 10px;
+        margin-bottom: 0.6rem;
+        background: #fff;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease-in-out, background 0.2s;
+    }
+    .list-group-item:hover {
+        transform: scale(1.02);
+        background: #f9f9ff;
+    }
+    .list-group-item a {
+        text-decoration: none;
+        font-weight: 600;
+        color: #333;
+    }
+    .list-group-item a:hover {
+        color: #6c63ff;
+    }
+</style>
+
+<h2>🔍 Explore Memories</h2>
+
+<form method="GET" class="mb-3">
+  <input type="text" name="q" placeholder="Search memories..." 
+         value="{{ request.args.get('q', '') }}" class="form-control">
+  <button type="submit" class="btn btn-primary mt-2">Search</button>
+</form>
+
+<h4>Search Results</h4>
+{% if results %}
+  <ul class="list-group mb-4">
+    {% for post in results %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <a href="{{ url_for('post.post_detail', post_id=post._id) }}">{{ post.title }}</a>
+        <span class="badge bg-secondary">{{ post.author }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted">No results found.</p>
+{% endif %}
+
+<h4>🔥 Trending Posts</h4>
+<ul class="list-group">
+  {% for post in trending %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <a href="{{ url_for('post.post_detail', post_id=post._id) }}">{{ post.title }}</a>
+      <span class="badge bg-danger">❤️ {{ post.likes|length }}</span>
+    </li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

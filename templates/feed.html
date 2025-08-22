@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Feed{% endblock %}
+
+{% block content %}
+
+<style>
+    h2 {
+        font-weight: bold;
+        color: #6c63ff;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+        background: #6c63ff;
+        border: none;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 0.6rem 1.2rem;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover {
+        background: #5548e5;
+        transform: translateY(-2px);
+    }
+
+    /* Grid layout */
+    .feed-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+    }
+
+    /* Post Card */
+    .card {
+        border: none;
+        border-radius: 14px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease-in-out;
+        overflow: hidden;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-img-top {
+        border-bottom: 1px solid #eee;
+        max-height: 250px;
+        object-fit: cover;
+    }
+
+    .card-body {
+        padding: 1.2rem;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .card-text {
+        color: #555;
+        margin-bottom: 0.8rem;
+    }
+
+    .text-muted {
+        font-size: 0.9rem;
+    }
+
+    /* Buttons inside card */
+    .btn-outline-danger, .btn-outline-secondary {
+        border-radius: 8px;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+    .btn-outline-danger:hover {
+        background: #ff4d6d;
+        color: white;
+    }
+    .btn-outline-secondary:hover {
+        background: #444;
+        color: white;
+    }
+
+    .feed-card-img {
+        width: 100%;
+        max-height: 250px;  /* smaller than detail page */
+        object-fit: cover;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+    }
+</style>
+
+<h2>📸 All Memories</h2>
+<div class="text-center mb-4">
+    <a href="{{ url_for('post.create_post') }}" class="btn btn-primary">+ Create Post</a>
+</div>
+
+<div class="feed-grid">
+    {% for post in posts %}
+    <div class="card">
+        {% if post.image %}
+    {% if post.image.endswith(('.mp4', '.webm', '.ogg')) %}
+        <video controls class="w-100 rounded-top-3">
+            <source src="{{ url_for('static', filename=post.image.replace('static/', '')) }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    {% else %}
+        <img src="{{ url_for('static', filename=post.image.replace('static/', '')) }}" class="card-img-top" alt="Post Image">
+    {% endif %}
+{% endif %}
+
+
+        <div class="card-body">
+            <h5 class="card-title">{{ post.title }}</h5>
+            <p class="card-text">{{ post.description }}</p>
+            <p class="text-muted">By {{ post.username }}</p>
+            <div class="d-flex justify-content-between">
+                <form method="POST" action="{{ url_for('post.like_toggle', post_id=post._id) }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">❤️ {{ post.likes|length }}</button>
+                </form>
+                <a href="{{ url_for('post.post_detail', post_id=post._id) }}" class="btn btn-sm btn-outline-secondary">View</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No posts yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

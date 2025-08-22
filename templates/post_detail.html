@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Post Detail{% endblock %}
+
+{% block content %}
+<style>
+    .post-card {
+        max-width: 750px;
+        margin: 2rem auto;
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .post-card img {
+        max-height: 400px;
+        object-fit: cover;
+    }
+
+    .post-body {
+        padding: 2rem;
+    }
+
+    .post-body h3 {
+        font-weight: bold;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .post-body p {
+        font-size: 1.1rem;
+        color: #555;
+    }
+
+    .post-body .text-muted {
+        font-size: 0.9rem;
+        margin-top: 1rem;
+    }
+
+    .like-btn {
+        margin-top: 1.5rem;
+        border-radius: 10px;
+        padding: 0.6rem 1.2rem;
+        font-weight: 600;
+        transition: all 0.2s ease-in-out;
+    }
+    .like-btn:hover {
+        background: #ff4d6d;
+        color: #fff;
+        transform: scale(1.05);
+    }
+
+    .post-card-img {
+        width: 100%;
+        max-height: 400px;   /* adjust as needed */
+        object-fit: cover;   /* crop without distortion */
+        border-top-left-radius: 18px;
+        border-top-right-radius: 18px;
+    }
+</style>
+
+<div class="card shadow-lg border-0 rounded-4 post-card">
+    {% if post.image %}
+    {% if post.image.endswith(('.mp4', '.webm', '.ogg')) %}
+        <video controls class="w-100 rounded-top-3">
+            <source src="{{ url_for('static', filename=post.image.replace('static/', '')) }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    {% else %}
+        <img src="{{ url_for('static', filename=post.image.replace('static/', '')) }}" class="card-img-top" alt="Post Image">
+    {% endif %}
+{% endif %}
+
+
+    <div class="card-body">
+        <h3 class="card-title fw-bold">{{ post.title }}</h3>
+        <p class="card-text text-secondary">{{ post.description }}</p>
+        <p class="text-muted mb-3">
+            📅 Posted by <strong class="text-dark">{{ post.username }}</strong>
+        </p>
+
+        <!-- Like button -->
+        <form method="POST" action="{{ url_for('post.like_toggle', post_id=post._id) }}" class="d-inline">
+            <button type="submit" class="btn btn-danger rounded-pill px-3">
+                ❤️ {{ post.likes|length }} {{ 'Like' if post.likes|length == 1 else 'Likes' }}
+            </button>
+        </form>
+
+        <!-- Edit/Delete only if current user is the post owner -->
+        {% if session.get('username') == post.username %}
+            <a href="{{ url_for('post.edit_post', post_id=post._id) }}" 
+               class="btn btn-outline-primary rounded-pill px-3 ms-2">✏️ Edit</a>
+
+            <form method="POST" action="{{ url_for('post.delete_post', post_id=post._id) }}" class="d-inline">
+                <button type="submit" 
+                        class="btn btn-outline-danger rounded-pill px-3 ms-2"
+                        onclick="return confirm('Are you sure you want to delete this memory?');">
+                        🗑️ Delete
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

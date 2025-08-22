@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+
+<style>
+    h2 {
+        font-weight: bold;
+        color: #6c63ff;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    /* Centered form card */
+    .post-form-card {
+        background: #fff;
+        border-radius: 14px;
+        padding: 2rem;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        max-width: 600px;
+        margin: auto;
+        transition: transform 0.2s ease-in-out;
+    }
+    .post-form-card:hover {
+        transform: translateY(-3px);
+    }
+
+    label {
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        color: #444;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        border: 1px solid #ddd;
+        transition: border 0.3s;
+    }
+    .form-control:focus {
+        border-color: #6c63ff;
+        box-shadow: 0 0 0 0.2rem rgba(108, 99, 255, 0.2);
+    }
+
+    .btn-success {
+        background: #6c63ff;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .btn-success:hover {
+        background: #5548e5;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="post-form-card">
+    <h2>Create a Memory</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label>Title</label>
+            <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+            <label>Image</label>
+           <input type="file" class="form-control" id="image" name="image" accept="image/*,video/*">
+
+        </div>
+        <button type="submit" class="btn btn-success w-100">📸 Post Memory</button>
+    </form>
+</div>
+
+{% endblock %}
